@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Project | profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+      <button
+        onclick="location.href = '/logout'"
+        class="font-medium bg-red-600 py-1 px-4 rounded-xl text-white"
+      >
+        Logout
+      </button>
+      
+      <h2 class="text-3xl font-bold text-center mb-6">
+        welcome <%=user.name %>
+      </h2>
+      <div class="flex justify-center">
+      <div class="w-20 h-20 rounded-3xl  "><img class="w-full h-full " src="<%= user.profilepic %>" alt=""></div>
+      </div>
+      <h4 class="text-xl font-bold text-center mb-6">create a new post here</h4>
+      <form class="space-y-4" method="post" action="/post">
+        
+        <!-- content -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700"
+            >whats in your mind now?</label
+          >
+          <textarea
+            name="content"
+            placeholder="write something about in you mind"
+            class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+        >
+          Submit
+        </button>
+      </form>
+
+      <h2 class="text-xl font-medium text-center mt-5 underline">
+        your posts shows below
+      </h2>
+      
+      <%  user.posts.reverse().forEach(function(post){%>
+        <div
+        class="mt-2 w-full bg-yellow-600 text-white py-2 rounded-lg hover:bg-yellow-700"
+      >
+        <h2 class="text-2xl font-medium text-center mb-1">@<%=user.username %></h2>
+        <p class="text-xl text-center mb-0"><%=post.content %></p>
+        <div class="flex justify-around">
+          <p class="ml-2 mt-2"><%=post.likes.length %><a href="/like/<%= post._id %>"> like</a></p>
+          <p class="ml-2 mt-2"><a href="/edit/<%= post._id %>">edit</a></p>
+        </div>
+        </div>
+       <% })%>
+      
+    </div>
+  </body>
+</html>

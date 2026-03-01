@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Project | edit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+      <button
+        onclick="location.href = '/logout'"
+        class="font-medium bg-red-600 py-1 px-4 rounded-xl text-white"
+      >
+        Logout
+      </button>
+
+      <h4 class="text-xl font-bold text-center mb-6">edit the post</h4>
+      <form class="space-y-4" method="post" action="/update/<%= post._id %>">
+        <!-- content -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700"
+            >whats in your mind now? (editing)</label
+          >
+          <textarea
+            name="content"
+            placeholder="write something about in you mind"
+            class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          >
+<%= post.content %></textarea
+          >
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
